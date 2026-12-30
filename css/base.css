@@ -1,0 +1,56 @@
+/* Painted village wall. neel = indigo limewash, geru = red oxide, haldi = turmeric, chuna = whitewash */
+:root{color-scheme:light;--g:max(20px,5vw,calc(50vw - 640px));
+--chuna:#f4f8fa;--neel:#2467b0;--neel-d:#173f75;--geru:#a63a24;--haldi:#f7b718;--patta:#12613a;--ink:#14213a;--night:#0f1b33;--sky:#cfe3f2;
+--lime:url("../images/gramik/wall-texture.svg")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:52px}
+body{margin:0;background:var(--chuna);color:var(--ink);font:400 17px/1.55 Inter,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(33px,4.2vw,58px);line-height:1.03}
+h3{font-size:24px;line-height:1.15;letter-spacing:-.035em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+svg text{font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif}
+.band{padding:clamp(64px,8vw,120px) var(--g)}
+.lead{font-size:clamp(18px,1.4vw,20px);line-height:1.5;max-width:54ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:5px;border:0;background:var(--haldi);color:var(--ink);font-weight:700;text-decoration:none;transition:background .15s}
+.btn:hover{background:#ffd057}
+.btn.alt{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.btn.alt:hover{background:rgba(255,255,255,.16)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.small{font-size:15px;line-height:1.4}
+.night{background:var(--night);color:var(--chuna)}
+.green{background:var(--patta);color:var(--chuna)}.yellow{background:var(--haldi);color:var(--ink)}.blue{background:var(--neel);color:#fff}.red{background:var(--geru);color:#fff}
+.green,.yellow,.blue,.red{background-image:var(--lime)}
+
+header{position:sticky;top:0;z-index:20;height:52px;padding:0 var(--g);display:flex;align-items:center;gap:28px;background:var(--chuna)}
+#home,header,.foot{--neel:#13756f;--neel-d:#0b4a47;--sky:#cfe9e4}
+header.night{background:var(--neel);color:#fff;box-shadow:inset 0 -1px rgba(255,255,255,.28)}
+header a{text-decoration:none;font-weight:600;font-size:15px;letter-spacing:-.015em;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+header nav{display:flex;gap:28px;margin-left:auto}
+header nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+header .logo{font-weight:800;font-size:29px;letter-spacing:-.02em;gap:8px}
+.thumb{flex:none;width:29px;height:39px;background:url(../images/gramik/thumbprint.png) center/contain no-repeat}
+header .logo img{flex:none;display:block;height:35px;width:auto}
+header .pill{min-height:36px;padding:0 15px;border-radius:5px;background:var(--neel);color:#fff;font-weight:700}
+header.night .pill{background:var(--haldi);color:var(--ink)}
+.burger{display:none}
+@media(max-width:760px){
+ header{gap:8px}header .logo{font-size:24px;gap:4px}header .pill{padding-inline:12px}.burger{padding-inline:12px!important}header .thumb{width:28px;height:37px}header .logo img{height:34px}header .pill,header .burger{min-height:38px;font-size:15px}header .pill{margin-left:auto}
+ .burger{display:block;order:3;min-height:44px;padding:0 14px;border:0;border-radius:5px;background:none;box-shadow:inset 0 0 0 2px currentColor;font-weight:700;font-size:17px}
+ header nav{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:0;padding:4px var(--g) 18px;background:inherit}
+ header nav.open{display:flex}header nav a{min-height:52px;font-size:22px}
+}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(20,33,58,.35);transition:transform .15s}
+.wa svg{width:33px;height:33px}
+body footer{padding-right:calc(var(--g) + 64px)}
+.wa:hover{transform:scale(1.07)}
+.wa:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+@media(max-width:900px){.wa{right:16px;bottom:62px;width:52px;height:52px}.wa svg{width:30px;height:30px}}
+#wipe{position:fixed;inset:0;z-index:50;background:var(--night);pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .55s cubic-bezier(.6,0,.3,1),opacity .4s}
+#wipe.on{clip-path:circle(150vmax at var(--x) var(--y))}
+#wipe.off{opacity:0;clip-path:circle(150vmax at var(--x) var(--y))}
